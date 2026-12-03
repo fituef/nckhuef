@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>UEF · Định hướng CNTT 2026</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><style>
+    /* =========================================================================
+       1. DESIGN TOKENS — SKY-ICE, COBALT & PERIWINKLE FLOATING STUDIO
+       ========================================================================= */
+    :root {
+      --bg-canvas: #e5eefb;
+      --bg-surface: #ffffff;
+      --bg-soft: #f3f6fd;
+      --bg-pill: #edf2fc;
+
+      --ink-navy: #221f66;
+      --ink-body: #3d466a;
+      --ink-muted: #7682a8;
+
+      --periwinkle: #7065f0;
+      --periwinkle-deep: #5548d9;
+      --cobalt-blue: #3b4fe4;
+      --sky-blue: #2b8be6;
+      --coral-orange: #f25c38;
+      --mint-teal: #18b888;
+      --rose-pink: #df659c;
+
+      --tint-violet: #efedfe;
+      --tint-blue: #e9f2fe;
+      --tint-coral: #fff0ec;
+      --tint-mint: #e6f9f2;
+      --tint-rose: #fdeef5;
+
+      --radius-2xl: 26px;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+
+      --shadow-float: 0 12px 32px rgba(34, 31, 102, 0.065);
+      --shadow-hover: 0 18px 40px rgba(34, 31, 102, 0.11);
+      --shadow-btn: 0 10px 22px rgba(112, 101, 240, 0.28);
+
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--ink-navy);
+      font-family: var(--font-sans);
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       2. FULL-WIDTH FLOATING SHELL (LEFT COLLAPSIBLE SIDEBAR + WORKSPACE)
+       ========================================================================= */
+    .app-frame {
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      padding: 16px;
+      gap: 18px;
+      background: radial-gradient(circle at 12% 10%, #eef4fd 0%, #e3ecfa 55%, #dce7f9 100%);
+      overflow: hidden;
+    }
+
+    /* Floating White Left Sidebar (5741225_2 + 3145729_2) */
+    .floating-rail {
+      width: 248px;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-float);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: width 0.24s cubic-bezier(0.25, 0.9, 0.35, 1);
+      z-index: 30;
+    }
+
+    .floating-rail.is-collapsed {
+      width: 82px;
+      padding: 20px 11px;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 6px;
+    }
+
+    .floating-rail.is-collapsed .rail-head {
+      justify-content: center;
+      padding: 0;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .brand-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #3b4fe4 0%, #7065f0 100%);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(59, 79, 228, 0.3);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--ink-navy);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .floating-rail.is-collapsed .brand-name,
+    .floating-rail.is-collapsed .nav-label,
+    .floating-rail.is-collapsed .rail-section-lbl,
+    .floating-rail.is-collapsed .rail-active-info {
+      display: none;
+    }
+
+    .rail-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      color: var(--ink-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.16s, color 0.16s;
+    }
+
+    .rail-toggle-btn:hover {
+      background: var(--tint-violet);
+      color: var(--periwinkle);
+    }
+
+    .rail-section-lbl {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding: 4px 12px 2px;
+    }
+
+    .nav-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: background 0.16s, color 0.16s;
+    }
+
+    .floating-rail.is-collapsed .nav-item {
+      justify-content: center;
+      padding: 13px 0;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-soft);
+      color: var(--ink-navy);
+    }
+
+    .nav-item.is-active {
+      background: var(--tint-violet);
+      color: var(--cobalt-blue);
+      font-weight: 800;
+    }
+
+    .nav-item.is-active::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 4px 0 0 4px;
+      background: var(--cobalt-blue);
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--coral-orange);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .floating-rail.is-collapsed .nav-badge {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      padding: 1px 6px;
+      font-size: 11px;
+    }
+
+    .rail-active-lesson {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px;
+      border-radius: var(--radius-xl);
+      background: var(--bg-soft);
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .floating-rail.is-collapsed .rail-active-lesson {
+      justify-content: center;
+      padding: 10px 0;
+      background: transparent;
+    }
+
+    .rail-active-lesson:hover {
+      background: var(--tint-violet);
+      transform: translateY(-1px);
+    }
+
+    .avatar-ring {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #3b4fe4, #7065f0, #f25c38);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--cobalt-blue);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main Right Column */
+    .content-column {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    /* Top Pill Header Bar (5741225_2 + 3145729_2) */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pill-search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 580px;
+      display: flex;
+      align-items: center;
+    }
+
+    .pill-search-input {
+      width: 100%;
+      height: 52px;
+      padding: 0 58px 0 24px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-float);
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-navy);
+      outline: none;
+      transition: box-shadow 0.18s;
+    }
+
+    .pill-search-input::placeholder {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .pill-search-input:focus {
+      box-shadow: 0 0 0 3px rgba(112, 101, 240, 0.24), var(--shadow-float);
+    }
+
+    .search-orb-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7065f0 0%, #5548d9 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(112, 101, 240, 0.35);
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: 58px;
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 20px 44px rgba(34, 31, 102, 0.16);
+      padding: 12px;
+      z-index: 50;
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .search-hit {
+      padding: 11px 14px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: background 0.14s;
+    }
+
+    .search-hit:hover {
+      background: var(--tint-violet);
+    }
+
+    .top-pills-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .streak-chip {
+      height: 48px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-float);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink-navy);
+    }
+
+    .round-tool-btn {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-float);
+      color: var(--ink-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .round-tool-btn:hover {
+      transform: translateY(-2px);
+      background: var(--cobalt-blue);
+      color: #ffffff;
+    }
+
+    .round-tool-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .top-dot-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background: var(--coral-orange);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid var(--bg-canvas);
+    }
+
+    /* Scrollable Main Area (100% full width) */
+    .workspace-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 4px;
+      padding-bottom: 24px;
+      scroll-behavior: smooth;
+    }
+
+    .workspace-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .workspace-scroll::-webkit-scrollbar-thumb {
+      background: rgba(112, 101, 240, 0.25);
+      border-radius: 99px;
+    }
+
+    .workspace-inner {
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* =========================================================================
+       3. SHARED FLOATING CARDS, 3D ISOMETRIC PILL BUTTONS & SLIDERS
+       ========================================================================= */
+    .surface-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-float);
+      padding: 24px 26px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink-navy);
+      letter-spacing: -0.015em;
+    }
+
+    .section-sub {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* 3D-Layered Pill Button with Raised Circular Badge (5771329_2 + 5741225_2) */
+    .iso-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 10px 14px 10px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 16.5px;
+      font-weight: 800;
+      transition: transform 0.15s, box-shadow 0.18s, filter 0.18s;
+      white-space: nowrap;
+    }
+
+    .iso-pill-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .iso-pill-btn:active {
+      transform: scale(0.98);
+    }
+
+    .iso-pill-btn .orb-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.26);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .btn-violet {
+      background: linear-gradient(135deg, #7065f0 0%, #5548d9 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #4236b8, var(--shadow-btn);
+    }
+
+    .btn-royal {
+      background: linear-gradient(135deg, #3b4fe4 0%, #2b8be6 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #2638b5, 0 10px 22px rgba(43, 139, 230, 0.28);
+    }
+
+    .btn-coral {
+      background: linear-gradient(135deg, #f25c38 0%, #ff7f5c 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #c94120, 0 10px 22px rgba(242, 92, 56, 0.28);
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #18b888 0%, #109e74 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0c7d5b, 0 8px 18px rgba(24, 184, 136, 0.26);
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform 0.14s, background 0.16s, color 0.16s;
+      white-space: nowrap;
+    }
+
+    .btn-soft {
+      background: var(--bg-pill);
+      color: var(--ink-navy);
+    }
+    .btn-soft:hover {
+      background: var(--tint-violet);
+      color: var(--periwinkle-deep);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--tint-violet);
+      color: var(--periwinkle-deep);
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .tag-blue {
+      background: var(--tint-blue);
+      color: var(--cobalt-blue);
+    }
+
+    /* Isometric Pill Track Slider Toggle (5771329_2) */
+    .iso-switch {
+      position: relative;
+      width: 56px;
+      height: 30px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 2px solid #d5dff5;
+      transition: border-color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .iso-switch.is-on {
+      border-color: var(--sky-blue);
+      background: var(--tint-blue);
+    }
+
+    .iso-switch-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #b6c4e4;
+      transition: transform 0.22s cubic-bezier(0.34, 1.4, 0.64, 1), background 0.2s;
+    }
+
+    .iso-switch.is-on .iso-switch-knob {
+      transform: translateX(26px);
+      background: linear-gradient(135deg, #3b4fe4, #2b8be6);
+    }
+
+    /* =========================================================================
+       4. TAB 1: TRANG CHỦ — DIAGONAL HERO, COBALT/CORAL 3-COL BENTO & SPLINE
+       ========================================================================= */
+    .diagonal-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-2xl);
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-float);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      min-height: 256px;
+    }
+
+    .hero-left {
+      padding: 30px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 13px;
+      z-index: 2;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--cobalt-blue);
+    }
+
+    .hero-heading {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 2.8vw, 40px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--ink-navy);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink-body);
+      max-width: 540px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    /* Diagonal Periwinkle Right Panel (5884945_2) */
+    .hero-right {
+      position: relative;
+      background: linear-gradient(135deg, #7f75f5 0%, #6559e8 55%, #8f7ef8 100%);
+      clip-path: polygon(14% 0, 100% 0, 100% 100%, 0% 100%);
+      padding: 24px 32px 24px 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      border: 24px solid rgba(255, 255, 255, 0.12);
+      right: -50px;
+      bottom: -60px;
+      pointer-events: none;
+    }
+
+    .floating-collage {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      width: 100%;
+      max-width: 440px;
+      align-items: center;
+    }
+
+    .float-media-card {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      box-shadow: 0 12px 26px rgba(34, 31, 102, 0.18);
+      cursor: pointer;
+      transition: transform 0.18s;
+    }
+
+    .float-media-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .play-rose-box {
+      width: 68px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #eb6c9f, #d95288);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 8px 18px rgba(217, 82, 136, 0.4);
+    }
+
+    .float-browser-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: 0 14px 30px rgba(34, 31, 102, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .browser-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .float-dock-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .mini-tile {
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s;
+    }
+    .mini-tile:hover { transform: scale(1.06); }
+
+    /* Highlight Update Avatar/Category Strip (5741225_2) */
+    .highlight-strip {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 4px 2px;
+    }
+
+    .highlight-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 112px;
+      cursor: pointer;
+    }
+
+    .highlight-ring {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 3px;
+      background: #dce4f7;
+      transition: transform 0.16s, background 0.18s;
+    }
+
+    .highlight-node:hover .highlight-ring,
+    .highlight-node.is-active .highlight-ring {
+      background: linear-gradient(135deg, #3b4fe4, #7065f0, #df659c);
+      transform: translateY(-2px);
+    }
+
+    .highlight-core {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--ink-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .highlight-node.is-active .highlight-core {
+      background: var(--tint-violet);
+      color: var(--cobalt-blue);
+    }
+
+    .highlight-plus {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--periwinkle);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+    }
+
+    .highlight-lbl {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-navy);
+      text-align: center;
+    }
+
+    /* 3-Column Bento Grid from 3145729_2 + 5741225_2 */
+    .bento-3col {
+      display: grid;
+      grid-template-columns: 1.32fr 0.9fr 0.98fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Smooth Spline Area Chart Card (5741225_2) */
+    .spline-chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      padding-top: 28px;
+    }
+
+    .spline-tooltip {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      padding: 5px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7065f0, #5548d9);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(112, 101, 240, 0.34);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .spline-tooltip::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      transform: translateX(-50%) rotate(45deg);
+      width: 10px;
+      height: 10px;
+      background: #5548d9;
+    }
+
+    .spline-labels {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 8px 0;
+    }
+
+    .spline-lbl-btn {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+
+    .spline-lbl-btn:hover {
+      background: var(--tint-violet);
+      color: var(--periwinkle-deep);
+    }
+
+    .stat-summary-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1.5px solid var(--bg-pill);
+      text-align: center;
+    }
+
+    .stat-mini-num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    /* Column 2: Coral Stat Card + Weekly Purple Pill Calendar (3145729_2 + 5741225_2) */
+    .mid-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .coral-stat-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-2xl);
+      background: linear-gradient(135deg, #f25c38 0%, #ff825c 100%);
+      color: #ffffff;
+      padding: 22px 24px;
+      box-shadow: 0 14px 30px rgba(242, 92, 56, 0.26);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .coral-stat-card::after {
+      content: '';
+      position: absolute;
+      left: -15%;
+      right: -15%;
+      bottom: -36px;
+      height: 85px;
+      background: rgba(255, 255, 255, 0.11);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .coral-nav-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .coral-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--coral-orange);
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .coral-big-num {
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .week-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .day-pill {
+      padding: 11px 4px;
+      border-radius: 16px;
+      background: var(--bg-soft);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .day-pill strong {
+      font-size: 16px;
+      color: var(--ink-navy);
+    }
+
+    .day-pill.is-today {
+      background: linear-gradient(180deg, #7065f0 0%, #5548d9 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(112, 101, 240, 0.34);
+    }
+
+    .day-pill.is-today strong {
+      color: #ffffff;
+    }
+
+    .day-pill.is-done {
+      background: var(--tint-mint);
+      color: #0e8a64;
+    }
+
+    /* Column 3: Royal Cobalt Controls Card + Global Goal Card (3145729_2) */
+    .cobalt-controls-card {
+      border-radius: var(--radius-2xl);
+      background: linear-gradient(135deg, #3b4fe4 0%, #5364f0 100%);
+      color: #ffffff;
+      padding: 22px 24px;
+      box-shadow: 0 14px 30px rgba(59, 79, 228, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .square-toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .sq-ctrl-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.14s, background 0.16s, color 0.16s;
+    }
+
+    .sq-ctrl-btn.is-on {
+      background: #ffffff;
+      color: var(--cobalt-blue);
+      box-shadow: 0 8px 18px rgba(20, 28, 95, 0.22);
+    }
+
+    .sq-ctrl-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .sq-ctrl-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .global-goal-card {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 22px;
+    }
+
+    .orange-sq-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--coral-orange);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(242, 92, 56, 0.28);
+      transition: transform 0.13s;
+    }
+
+    .orange-sq-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .donut-ring {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-ring svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    
+html,body{font-size:18px} .app-frame{padding:16px;gap:18px}.floating-rail{width:242px}.rail-head{padding:0}.brand-name{font-size:21px}.nav-item{padding:10px 11px;font-size:15px;text-align:left;justify-content:flex-start}.nav-num{width:30px;height:30px;border-radius:10px;background:var(--bg-pill);display:grid;place-items:center;flex-shrink:0;font-size:13px}.nav-item.is-active .nav-num{background:var(--cobalt-blue);color:white}.rail-active-lesson{cursor:default}.content-column{gap:14px}.top-bar{min-height:48px}.top-title{background:white;border-radius:999px;padding:12px 22px;box-shadow:var(--shadow-float);font-weight:800;font-size:16px}.workspace{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:14px}.slide{display:none;flex-direction:column;gap:18px;min-height:100%;animation:appear .25s ease}.slide.active{display:flex}@keyframes appear{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}.slide-head{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:4px 6px}.eyebrow{color:var(--cobalt-blue);font-weight:800;font-size:14px;letter-spacing:.07em;text-transform:uppercase}.slide h1{font-size:clamp(30px,3.4vw,49px);line-height:1.15;letter-spacing:-.035em;margin:5px 0;color:var(--ink-navy)}.slide h2{font-size:clamp(20px,2vw,29px);line-height:1.25}.slide p{color:var(--ink-body);font-size:clamp(16px,1.65vw,23px);line-height:1.5}.slide .small{font-size:15px;color:var(--ink-body)}.slide .tag-pill{font-size:15px}.hero-heading{font-size:clamp(38px,5vw,76px)!important;line-height:1.05!important}.hero-left{padding:36px;gap:19px}.diagonal-hero{flex:1;min-height:320px}.hero-right{min-height:290px}.hero-right svg{width:100%;max-height:340px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.metric{min-height:125px;padding:20px 24px;border-radius:26px;background:white;box-shadow:var(--shadow-float)}.metric strong{display:block;font-family:var(--font-display);font-size:clamp(34px,4vw,58px);line-height:1.1;color:var(--cobalt-blue)}.metric.coral{background:linear-gradient(135deg,#f25c38,#ff825c);color:#fff}.metric.coral strong,.metric.royal strong{color:white}.metric.royal{background:linear-gradient(135deg,#3b4fe4,#7065f0);color:white}.metric span{font-weight:700;font-size:17px}.g2,.g3,.g4{display:grid;gap:16px;flex:1;align-items:stretch}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{background:#fff;border-radius:26px;padding:24px;box-shadow:var(--shadow-float);display:flex;flex-direction:column;gap:11px;min-width:0;position:relative;overflow:hidden}.tile h2{position:relative}.tile .glyph{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:30px;font-weight:800;background:var(--tint-violet);color:var(--cobalt-blue);flex-shrink:0}.tile.violet{background:var(--tint-violet)}.tile.blue{background:var(--tint-blue)}.tile.mint{background:var(--tint-mint)}.tile.rose{background:var(--tint-rose)}.tile.orange{background:var(--tint-coral)}.tile.royal{background:linear-gradient(135deg,#3b4fe4,#7065f0);color:white}.tile.royal p,.tile.royal h2{color:white}.tile.royal .glyph{background:#ffffff2b;color:white}.takeaway{background:white;border-radius:22px;padding:17px 24px;font-weight:800;color:var(--ink-navy);font-size:clamp(17px,1.7vw,23px);box-shadow:var(--shadow-float);border-left:6px solid var(--coral-orange)}.split{display:grid;grid-template-columns:1fr 1.25fr;gap:18px;flex:1}.donut-large{width:min(235px,80%);aspect-ratio:1;border-radius:50%;background:conic-gradient(#3b4fe4 0 32.8%,#7065f0 32.8% 47.2%,#18b888 47.2% 83.2%,#f25c38 83.2% 92.8%,#df659c 92.8%);display:grid;place-items:center;margin:auto}.donut-hole{width:69%;aspect-ratio:1;border-radius:50%;background:white;display:grid;place-content:center;text-align:center}.donut-hole strong{font-size:52px;line-height:1}.legend{display:flex;flex-direction:column;gap:12px}.legend-row{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px}.legend-row b{margin-left:auto}.dot{width:14px;height:14px;border-radius:4px;flex-shrink:0}.year{font-size:52px;font-weight:900;color:var(--cobalt-blue);line-height:1}.year-card{justify-content:space-between}.year-card .mini-progress{height:10px;background:#dfe7f7;border-radius:99px;overflow:hidden}.year-card .mini-progress i{display:block;height:100%;background:linear-gradient(90deg,#3b4fe4,#7065f0);border-radius:99px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}.tags span{border-radius:99px;padding:5px 11px;font-size:14px;font-weight:700;background:#ffffffa8;color:var(--ink-navy)}.foot{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-shrink:0}.progress{flex:1;height:8px;border-radius:99px;background:#d4def3;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#3b4fe4,#7065f0);transition:width .2s}.foot .btn-pill{background:white;box-shadow:var(--shadow-float);font-size:16px}.foot button:disabled{opacity:.4;cursor:default}.source{font-size:12px;color:var(--ink-muted);font-weight:600}.notes{display:none;background:#fff;border-radius:18px;padding:12px 18px;font-size:15px;color:var(--ink-body);border:2px solid var(--tint-violet)}.show-notes .notes{display:block}.present .floating-rail{display:none}.present .top-title{display:none}.present .top-bar{justify-content:flex-end;min-height:36px}.present .top-bar .round-tool-btn{height:36px;width:36px}.present .app-frame{padding:12px}.present .slide h1{font-size:clamp(34px,4vw,58px)}.floating-rail.is-collapsed .nav-num{width:36px;height:36px}.floating-rail.is-collapsed .nav-item{padding:8px}.floating-rail.is-collapsed .nav-label{display:none}.floating-rail.is-collapsed .rail-head{flex-direction:column}.checklist{display:grid;gap:8px}.checklist label{display:flex;gap:10px;align-items:center;background:var(--bg-soft);padding:10px;border-radius:13px;color:var(--ink-body);font-weight:700;font-size:17px;cursor:pointer}.checklist input{accent-color:var(--cobalt-blue);width:20px;height:20px}.pill-label{padding:8px 14px;border-radius:99px;background:var(--tint-violet);font-weight:800;color:var(--cobalt-blue)}.brand-orb{font-size:18px}.hero-sub{font-size:23px!important}.float-browser-card{padding:20px}.floating-collage{max-width:450px;grid-template-columns:1fr}.big-call{font-size:clamp(27px,3vw,44px);font-weight:900;line-height:1.2}.jobline{font-size:17px;color:var(--cobalt-blue);font-weight:800}.tile .glyph{font-family:system-ui}.rail-section-lbl{padding-left:8px}.rail-head .brand-cluster{gap:7px}.rail-head .rail-toggle-btn{width:30px}.foot .btn-violet{color:white;background:linear-gradient(135deg,#7065f0,#5548d9)}
+@media(max-height:780px) and (min-width:850px){.slide{gap:12px}.tile{padding:17px;gap:7px}.tile .glyph{width:46px;height:46px;font-size:24px}.slide p{font-size:18px}.slide h2{font-size:23px}.slide h1{font-size:38px}.nav-item{padding:6px 9px}.hero-left{padding:26px}.metric{min-height:100px;padding:14px 20px}.takeaway{padding:12px 18px}.diagonal-hero{min-height:280px}}
+@media(max-width:900px){.floating-rail{width:78px;padding:14px 8px}.brand-name,.nav-label,.rail-section-lbl,.rail-active-info{display:none}.rail-head{flex-direction:column}.nav-item{justify-content:center;padding:8px}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}.diagonal-hero{grid-template-columns:1.2fr 1fr}.hero-right{padding:20px 18px 20px 40px}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.app-frame{padding:8px;gap:8px}.floating-rail{display:none}.g2,.g3,.g4,.split,.diagonal-hero{grid-template-columns:1fr}.hero-right{clip-path:none;min-height:220px;padding:20px}.hero-left{padding:23px}.slide-head{align-items:start}.slide h1{font-size:32px}.top-title{font-size:12px;padding:10px}.top-pills-group{gap:5px}.round-tool-btn{width:36px;height:36px}.foot .btn-pill{padding:10px;font-size:14px}.slide .tag-pill{font-size:12px}.tile{padding:20px}.slide p{font-size:18px}.metric strong{font-size:40px}.metrics{gap:8px}.metric{padding:15px}.foot{gap:6px}}
+@media print{html,body{overflow:visible;height:auto;background:white}.app-frame,.content-column,.workspace{display:block;height:auto;overflow:visible;padding:0}.floating-rail,.top-bar,.foot,.notes{display:none!important}.slide{display:flex!important;min-height:180mm;page-break-after:always;animation:none;padding:8mm}.slide:last-child{page-break-after:auto}.tile,.metric,.surface-card{box-shadow:none;border:1px solid #dce4f7}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 landscape;margin:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.floating-rail{min-height:0}.floating-rail>div:first-child{display:flex;flex-direction:column;min-height:0;flex:1}.nav-stack{overflow-y:auto;min-height:0;scrollbar-width:thin;gap:3px;padding-right:3px}.nav-item{flex-shrink:0;padding-top:8px;padding-bottom:8px}.rail-active-lesson{flex-shrink:0}.nav-label{font-size:14px}.slide .tile.royal{background:linear-gradient(135deg,#3b4fe4,#7065f0);color:white}.slide .tile.royal h2,.slide .tile.royal p{color:white}
+
+.uef-brand{background:#fff;box-shadow:none;width:64px;height:48px}.uef-brand img{width:100%;height:100%;object-fit:contain}.uef-top{width:78px;height:52px;object-fit:contain;background:white;border-radius:12px;padding:3px;flex-shrink:0}.top-title{margin-right:auto}.present .top-bar .uef-top{margin-right:auto;height:44px}.rail-head .brand-name{font-size:18px}.floating-rail.is-collapsed .uef-brand{width:52px}@media print{.uef-top{display:none}}
+</style>
+<style>
+.roadmap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.roadmap-col{display:flex;flex-direction:column;gap:12px;min-height:100%}
+.year-banner{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;padding:8px 14px;border-radius:999px;background:#ffffffcc;font-size:14px;font-weight:800;color:var(--ink-navy);box-shadow:var(--shadow-float)}
+.course-stack{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.course-pill{padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.82);font-size:14px;font-weight:700;color:var(--ink-body);line-height:1.4}
+.course-pill small{display:block;font-size:12px;color:var(--ink-muted);font-weight:700}
+.chain-board{display:grid;grid-template-columns:1.2fr .9fr;gap:18px;flex:1}
+.chain-lanes{display:grid;gap:14px}
+.chain-lane{background:#fff;border-radius:24px;padding:18px;box-shadow:var(--shadow-float);display:flex;flex-direction:column;gap:12px}
+.chain-lane h2{font-size:22px}
+.chain-flow{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.chain-step{padding:10px 14px;border-radius:16px;background:var(--bg-soft);font-size:14px;font-weight:800;color:var(--ink-navy)}
+.chain-step.blue{background:var(--tint-blue)}
+.chain-step.violet{background:var(--tint-violet)}
+.chain-step.mint{background:var(--tint-mint)}
+.chain-step.orange{background:var(--tint-coral)}
+.chain-step.rose{background:var(--tint-rose)}
+.chain-arrow{font-size:18px;font-weight:900;color:var(--cobalt-blue)}
+.side-note-card{display:flex;flex-direction:column;gap:14px}
+.side-stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mini-stat{background:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow-float);display:flex;flex-direction:column;gap:8px}
+.mini-stat strong{font-family:var(--font-display);font-size:34px;line-height:1;color:var(--cobalt-blue)}
+.spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1}
+.spec-card{min-height:100%}
+.spec-card h2{margin-right:40px}
+.spec-list{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.spec-item{list-style:none;background:rgba(255,255,255,.78);border-radius:14px;padding:9px 12px;font-size:13.5px;font-weight:700;color:var(--ink-body);line-height:1.4}
+.spec-item b{color:var(--ink-navy)}
+.milestone-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;flex:1}
+.milestone-strip{display:grid;gap:14px}
+.milestone-card{background:#fff;border-radius:24px;padding:18px 20px;box-shadow:var(--shadow-float);display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.milestone-num{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-weight:900;font-size:20px;color:#fff;background:linear-gradient(135deg,#3b4fe4,#7065f0)}
+.milestone-card h2{font-size:21px;margin-bottom:4px}
+.info-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.info-box{background:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow-float)}
+.info-box h2{font-size:22px;margin-bottom:8px}
+.bullet-list{display:flex;flex-direction:column;gap:8px}
+.bullet-item{font-size:15px;color:var(--ink-body);font-weight:700;line-height:1.45;padding-left:14px;position:relative}
+.bullet-item:before{content:'•';position:absolute;left:0;color:var(--cobalt-blue)}
+@media (max-width:1100px){.roadmap-grid,.spec-grid,.chain-board,.milestone-grid,.info-board{grid-template-columns:1fr !important}}
+</style>
+</head><body><div class="app-frame"><aside class="floating-rail"><div><div class="rail-head"><div class="brand-cluster" onclick="go(0)"><div class="brand-orb uef-brand"><img alt="Logo UEF" src="data:image/webp;base64,UklGRnAPAABXRUJQVlA4WAoAAAAgAAAAAwEAvwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgggg0AAFBGAJ0BKgQBwAA+nUqfSiWkoyGqmBkosBOJTd+PkxwcZsmRcr5eH+gD3zOVfB33jBzdSdG+eL/Veq/+1c+J6ufMv+0v7Ae8B6Uv8r6gH9V6oH0dvLr9ov+5ZIwyL/VeJPk99xS2m/3Us7b8Ve+34+ahfsz/Vb3LZb0CLNn5u9atLdNO82TWeZrUiQ10a1IkNdGaP3h26cBPydNutOR9GtSJDXQTsCLTVCOMgef/ZLDv7sk5ZPKG1uXHbc7XM1gPTt/DuRepe7vqXFpPcOJEESaGHDVIeFouzVK28a1IkNToBlehRcy6c6vKLZfnt3Fq9PStYWMPb6bEtXvCmTPs3M1qPTrobSoFhsH35o42SXljjQM1CysWZY0DX7e6mafaZLxWEhroyu/ATsDnFknHmx3c0w0Zvpw1MzsHhF1oLA9ALOqMql0Bq3luiLoqHnmwxadE7438pTUiQzu+LFxiYt8IxCKoAJIU/Ohs+WqshiT+U/onmDibTo8LCQzNwkPVfpdBnTGXMjsW5EOb12q04NGWz5XCogRvUCBn3+ela2sfuHeIq2D3Urc750Vd4jvICBVGisfE7zb8zc0GKlyQ5knW4c9pkU+w4Uj/pBKlDBw9TPRPFsj5PN2T5G3hnM+3vAFgGpd8Ghc2BACrDoDt5Igq/iYqsYmu/CPCYOKw43Ywg73bneexlYzY9i+KPAaIenideWKvePrFYdfpyHRVslbSXe60YqHw7T06lJjVdfUz+rMpyn5OH0AyGAAA/v7emAABrr9ulQk+CuTEaM2IrA9gur9WT+kZRlapvPoAgbHjgrucFPBBAKUJESc0w8Jwo6yNfxcST5wqH1mvk+wxvytks4GToaX94J40q4tLhwwgFE/ogRZylfO7j+oNiwyghvCy3MAUfaSOA524ipMcg6ff1VBMBU2tzMuO01y0fr2JTJvCXLRu4ViK6lN4+NESi05fpe11dlTCwBxvIOQU/DsVQVfhrsJhObjEdL8Oqsa9bP84a0tGIezvafSiVnS774WZ3GQb8lUMWEl+Ave7O7d2ouSYF/jvP6FsQ7d48ynbovIJSPN1FWoDe4/lWN6bb5GVK0o/lS6iASsA33TNazb/ghlK0N0XG8W2L0hrjNWufJL6DU/1HZZnvcnvG9dMYwTqvx/porKdaB0C3uirVkoy3KO2XrPXzpKe9/SiltL8zrN+IqMUSP/QavxuNGhv2frzgwv3MbHtZsIcT781hxTbUJgM+nW/kMV4Nic3wBdwo+rg7yb6p2nYm/OZPhiCPXzYr9RlGJj4lUwa+5bj5LKaiOdjUdL6bIllGKQW8WcH3013U1hHfyd5ySTkp696RZPggDYZ2kaeuGxzcr04HMXvtBhkFHFXpyg/10G9ico5yEgvOvFoQBMq0P8DEiWAacph82MUWjoJTxcvBaXP3HlcNyhIB3XsM/Rx949iPjPz7pw9QNs8YiOcr9mEv/7AVDE+2uLgV6QfIKcLHTuG7RAMKwRqR1M7vw95YMeUJKUcX7RBi96px0Saa7qsRnKHIBl+WaA5LRTh16vZt3TqViwkLUie0XoFjQJY/rPqUXQNdTDmB7MRdnaGFfjCpeR1CUeR8xGXN/XOCDDK3lwNHX5yhOkptloCZuGflUODKYtVc2tVikvF32oDC3p7Gz8bRt6tkUcZ8np1xpTjtx08rK/uG3OAMSR3XBbfD4yVdsprOZ3+7otti9z7S83sSslz+DyEO+a3HLM59MQeryIfxCl8gFa/Xfm/exbseQEIVp2p544UuCZLoBRSze/XM6lBrnOgASfLUVjxZT1VAU0hc4Dj+Gyc8y5ZQLdiuIrMgZKJhEDXpMu/7ZXWlvu0kFcvcWo2/TsJSRsySXcOWwhVB1jVpGZEGIZHSq9pVwjVKePKRRZY8a4qZyLEhD2aVuhS69I5hkODhob7f95qzc2/wHhhHa7w/vwCrKLgEnIREobsHpch/c69OfHIZ0OzLXoA8+wlkpYhk+dQ3am0gMDHI5rSNEQQWJlp6k9xwnquArZG8htqNx1wZ7B6WgcS5I0pf3gkeJ2C1ifTdubb+BqShs/ugDRvXIuGGXlix9LemV1iZfmiIJOyHLG4RcIB7811TY47HKUPm9/HgxPUOB55C2LRHaPCHXdJfK5CBHYVbvsuVicaah/geAvqLrbscgK87wenWp7DGam4oYmz+kxkqNICQv1a/k7U94J1DUUmx+N++YtfWQYO/uolaalVk9M2guE2zYMsVluS3R+IvdOoRJ6FF201SJE2d461516naAOi6zVK8yM839oxFt5uiz4EEJeIUSbzsg25DF+fB94fxOMWAdwnPLqzgASZVvpsZPImZGbXxjwcXvDWuVNOgkh7ox90Z+Aiuml3zI9vMfIMMqax9BryoAF3hCBFp4eadxwc8YJqeeL99G0uc8kAyK12+UG/xNDrEmlFhjBcVjohWePOek83HOwwnPRC+fkuvHYpgg/8aY9UHlV3Gj03G44FNUZ4hbZUuGD121I7GMb/o9S/Os8T2s8Yp79kNOKOwiyN43BcgEHkvVagjw4nLGAItrO8aotH2l3z3qs1TyNoWdUqrolRiDr8RSeZVX0v08j42hV0TDX7tcAFnty0xYasx/X18uAsOhbOm6/sDhvsw7xxglGIMRH1GgmKZAiq4/RAXZcugQn7uU6tRNvmJeMiGwR/ekYSmNuJJvIlHuAtyFK5TOt1m9hO96g0iLnOHWWwPTehYYDdkSLmolA+24sSfrXwZ2pSiR0VJYqbQj1QsrUXzvwIsfUZ0vb59sp8+H72hGP8bu3EDBlBvyuHRzczJpz1Emob77WwPv3gewJE0zvGE6mq8Ja6eQgMK1mE23JR3A0vKVGIvwUBwtbPAH7sC/9eigj+FykBm1FUX17GSEN+yFp/RRfMWlu9UPgXNiM4rF+9eyK2eKkNezT/Z0gVi01Z39F4Ti1gBRpl1+9DaX6YrpzwW70O3LSQhNZr7vaA2aubzUKp/SHYK1v/sKPnD/AHHCCdHzZNMgqKxejAcqYZCY7nFv8h7xfTGQj5wfYy614h/3he/O/qiR9ct3TGsTkywFMT2FijpK84ndttvnXx0Jiv8CjiX7tLDxAKCMyDmRBFl7srN+CBSSlgNYGMA7d3s9nj+guN3idLILZkIllL3/0F1dtlR3k2PXRrUEhu91oXpS1nokZwHwGT6jDGM2o/DpOfqmW1DSJiX7nj+P84FMoHk2xz2dYuLo/XlUB9XRXy2zHSIFNJmFtkSM6AXpDZiz+EutVxq03mlmMD/7g5wULLH3XmJ4dJkfNxzC9mfC+c9f7vzTqzqX+7fF1lSTfVpoEg6HVtlymOd6n6gPDFfVneKzyI9yYaGFt8iBwJbiEsQxr/zE1eHmKeDNAB0SKW1in2z8PEPh1VICEbdlidUVwNp6oh41vVmTy3LVppdsRT1nlUH4eXfqCyEYza/tMedNI8tvrV80vVF58appBYpJfdbdvSiVS5vmhJwZeLJfvExJxGdnEKGRQK2K17lFmzK3MVKEVtPgGYtE16goKzVBP5By6zW3qKdqQpvcPnxb/4rWDXAw8yN/AP7RyqEIMqr383CeC3ET5s1b/+4uFDy9N9rdpErtdTFeKiHQ1CSY5BuIsi5QsXvfJgKLR6obsfm3eA7LUqmc6DbbW0pKFcaySI52Ju5OWpy5uSXY5k8Ar4eajw/djl3cWWWTNwB+1fyuiE5ijA1hIBarnmSS9UhX5koRlIHDTMF8uAazBigAYUe3REnOgSv1j3RNlRDGyz+A5z9O3zHGzX+Ef1d89JybcpjWjCQsLrIrld0zgk9GVdb9H1oQvYanntOJjSA4tANcelBeW68jKGbTpJ8+tzyLWRtz21IqCjKB0wM+dmoUPSzfQa5wGCOl6vStIJFwHtM1DrXzB6/oQP33/VofOB8Q+PtNoJqIi1MTfzVr6shIIivyrePczNl1KhMzkZTNVcPCh26jqOsX987E8MviKiED9Khj2L5t9v3WzcKLHwHtV9rp0IQobPjkzuIfUgfYJ41OigsN2tp7P6PtVtSbVcEq7PkfrgvlL15pso0OifczOrPNxKDDUUYLXP4clo/oFVDFU7N24IqiZRSLKewzdaFXO+Okd4NIODFTp+JNuk1Kz9+Q38GXsg2wIaga9mFLCmRBf1hWO531+O5kFSzBE7gmglPqCDIPib0thGgVqxObI5lCq2kRxwJ+cCRczPl4chTlSlOq9OfNPEblKwYX9twAB5AdDTuvsfuEEJbLGs28LB/v5SAnb1KSlqCvsULhyRb9rvuyAz1sJ9x+tU2wfGGZmUCoYWyvuNNUhmBk/WljNXHBHP4DVY8G9umQON0xxr4KVzTjnfvGfTP8Re0XGP9UchO0fk10xjQTYi7ZatLHW+x0OD8AmZFy+ACg59uTmKOHSgyfSrhzZqNImtQ+rv80XWlHRSP9AojzNRK8tvfEW+p5hQskZLF8v7NVEqjqjw03Q6gw1L5scG1x3ZthvNCbnEqQuGzKKtBQusx6oSyDCiOb3TqRtcB865vOJTPyTExQ50ommZbZsudUfRu0ANmsPgHQsaokDlta5j2i47gpKolGew32LDMAAAAAAAAAAA"/></div><span class="brand-name">UEF · IT</span></div><button class="rail-toggle-btn" onclick="toggleRail()" title="Thu gọn menu">☰</button></div><div class="rail-section-lbl" style="margin:22px 0 8px">Định hướng sinh viên</div><nav class="nav-stack"><button class="nav-item is-active" data-index="0" onclick="go(0)" title="Chào mừng"><span class="nav-num">01</span><span class="nav-label">Chào mừng</span></button><button class="nav-item" data-index="1" onclick="go(1)" title="Hiểu về ngành"><span class="nav-num">02</span><span class="nav-label">Hiểu về ngành</span></button><button class="nav-item" data-index="2" onclick="go(2)" title="Khung đào tạo"><span class="nav-num">03</span><span class="nav-label">Khung đào tạo</span></button><button class="nav-item" data-index="3" onclick="go(3)" title="Lộ trình 4 năm"><span class="nav-num">04</span><span class="nav-label">Lộ trình 4 năm</span></button><button class="nav-item" data-index="4" onclick="go(4)" title="Bốn chuyên ngành"><span class="nav-num">05</span><span class="nav-label">Bốn chuyên ngành</span></button><button class="nav-item" data-index="5" onclick="go(5)" title="Chọn chuyên ngành"><span class="nav-num">06</span><span class="nav-label">Chọn chuyên ngành</span></button><button class="nav-item" data-index="6" onclick="go(6)" title="Chuẩn đầu ra"><span class="nav-num">07</span><span class="nav-label">Chuẩn đầu ra</span></button><button class="nav-item" data-index="7" onclick="go(7)" title="Cách học hiệu quả"><span class="nav-num">08</span><span class="nav-label">Cách học hiệu quả</span></button><button class="nav-item" data-index="8" onclick="go(8)" title="Kỹ năng thiết yếu"><span class="nav-num">09</span><span class="nav-label">Kỹ năng thiết yếu</span></button><button class="nav-item" data-index="9" onclick="go(9)" title="Học cùng AI"><span class="nav-num">10</span><span class="nav-label">Học cùng AI</span></button><button class="nav-item" data-index="10" onclick="go(10)" title="Portfolio"><span class="nav-num">11</span><span class="nav-label">Portfolio</span></button><button class="nav-item" data-index="11" onclick="go(11)" title="Vị trí việc làm"><span class="nav-num">12</span><span class="nav-label">Vị trí việc làm</span></button><button class="nav-item" data-index="12" onclick="go(12)" title="SĐ KHHT tổng quan"><span class="nav-num">13</span><span class="nav-label">SĐ KHHT tổng quan</span></button><button class="nav-item" data-index="13" onclick="go(13)" title="Học phần chuyên ngành"><span class="nav-num">14</span><span class="nav-label">Học phần chuyên ngành</span></button><button class="nav-item" data-index="14" onclick="go(14)" title="Thực tập &amp; tốt nghiệp"><span class="nav-num">15</span><span class="nav-label">Thực tập &amp; tốt nghiệp</span></button><button class="nav-item" data-index="15" onclick="go(15)" title="Môi trường học tập"><span class="nav-num">16</span><span class="nav-label">Môi trường học tập</span></button></nav></div><div class="rail-active-lesson"><div class="avatar-ring"><div class="avatar-ring-inner">26</div></div><div class="rail-active-info"><b>Khóa 2026</b><div class="small" style="font-size:12px">2026 – 2030</div></div></div></aside><div class="content-column"><header class="top-bar"><img alt="Logo UEF" class="uef-top" src="data:image/webp;base64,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"/><div class="top-title">✦ Information Technology / Student Orientation</div><div class="top-pills-group"><button class="round-tool-btn" onclick="notes()" title="Ghi chú diễn giả (N)">✎</button><button class="round-tool-btn" onclick="window.print()" title="In PDF">⎙</button><button class="round-tool-btn" onclick="present()" title="Toàn màn hình (F)">⛶</button></div></header><main class="workspace"><section aria-label="Chào mừng" class="slide active" id="slide-1"><div class="diagonal-hero"><div class="hero-left"><div class="hero-kicker">✦ UEF · INFORMATION TECHNOLOGY · K2026</div><h1 class="hero-heading">Chào mừng đến với<br/><span style="color:var(--cobalt-blue)">Công nghệ thông tin!</span></h1><p class="hero-sub">Từ người sử dụng công nghệ đến người tạo ra giải pháp cho cuộc sống.</p><div class="hero-cta-row"><button class="iso-pill-btn btn-violet" onclick="go(1)">Khám phá ngành <span class="orb-badge">→</span></button><button class="btn-pill btn-soft" onclick="go(4)">4 chuyên ngành ↗</button></div><span class="small">Mã ngành 7480201 · Cử nhân chính quy · Khóa 2026–2030</span></div><div class="hero-right"><div class="floating-collage"><div class="float-browser-card"><div class="browser-dots"><span style="background:#f25c38"></span><span style="background:#f5c824"></span><span style="background:#18b888"></span></div><svg aria-label="Minh họa mạng lưới công nghệ" role="img" viewbox="0 0 360 190"><rect fill="#221f66" height="107" rx="14" width="156" x="102" y="37"></rect><rect fill="#efedfe" height="82" rx="8" width="132" x="114" y="49"></rect><path d="M150 74l-18 16 18 16m60-32 18 16-18 16m-20-44-20 56" fill="none" stroke="#3b4fe4" stroke-linecap="round" stroke-width="7"></path><path d="M157 144v16h46v-16m-66 17h86" fill="none" stroke="#221f66" stroke-linecap="round" stroke-width="6"></path><g fill="none" stroke="#7065f0" stroke-dasharray="5 5" stroke-width="2"><path d="M102 65H52V38M258 65h50V38M102 120H52v36M258 120h50v36"></path></g><g fill="white" font-size="20" font-weight="800" text-anchor="middle"><rect fill="#3b4fe4" height="48" rx="14" width="54" x="25" y="10"></rect><text x="52" y="40">AI</text><rect fill="#18b888" height="48" rx="14" width="54" x="281" y="10"></rect><text x="308" y="40">DB</text><rect fill="#f25c38" height="48" rx="14" width="54" x="25" y="136"></rect><text x="52" y="167">NET</text><rect fill="#df659c" height="48" rx="14" width="54" x="281" y="136"></rect><text x="308" y="167">SEC</text></g></svg><div class="float-dock-tiles"><div class="mini-tile" style="background:#7065f0">HỌC</div><div class="mini-tile" style="background:#f25c38">LÀM</div><div class="mini-tile" style="background:#18b888">TẠO</div></div></div></div></div></div><div class="metrics"><div class="metric royal"><strong>125</strong><span>Tín chỉ tích lũy</span></div><div class="metric"><strong>04</strong><span>Năm đào tạo</span></div><div class="metric coral"><strong>04</strong><span>Chuyên ngành</span></div><div class="metric"><strong>12</strong><span>Chuẩn đầu ra</span></div></div><div class="source">Nguồn: CĐR CNTT, tr. 1–3; CTĐT CNTT, tr. 1–3.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Mở đầu bằng câu hỏi: Các em muốn tạo ra sản phẩm công nghệ nào trong bốn năm tới?</aside></section><section aria-label="Hiểu về ngành" class="slide" id="slide-2"><div class="slide-head"><div><div class="eyebrow">02 / Hiểu về ngành</div><h1>CNTT không chỉ là viết code</h1></div><span class="tag-pill">UEF · K2026</span></div><div class="g2"><article class="tile blue"><div class="glyph">⌘</div><h2>Xây dựng ứng dụng</h2><p>Tạo website, phần mềm desktop và ứng dụng di động.</p><div class="tags"><span>Web</span><span>Mobile</span><span>Software</span></div></article><article class="tile mint"><div class="glyph">▤</div><h2>Tổ chức dữ liệu</h2><p>Biến dữ liệu thành thông tin hữu ích cho doanh nghiệp.</p><div class="tags"><span>Database</span><span>MIS</span><span>ERP</span></div></article><article class="tile orange"><div class="glyph">↔</div><h2>Kết nối &amp; bảo vệ</h2><p>Vận hành mạng, bảo vệ hệ thống và thông tin.</p><div class="tags"><span>Network</span><span>Security</span></div></article><article class="tile violet"><div class="glyph">✦</div><h2>Tạo hệ thống thông minh</h2><p>Ứng dụng AI, máy học và khai thác dữ liệu.</p><div class="tags"><span>AI</span><span>Machine Learning</span></div></article></div><div class="takeaway">CNTT = giải quyết vấn đề bằng công nghệ, không chỉ sử dụng công nghệ.</div><div class="source">Nguồn: CĐR CNTT, tr. 1–4; CTĐT CNTT, tr. 5–8.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Lấy ví dụ một ứng dụng đặt hàng: phần mềm, dữ liệu, mạng, bảo mật và AI đều có thể phối hợp.</aside></section><section aria-label="Khung đào tạo" class="slide" id="slide-3"><div class="slide-head"><div><div class="eyebrow">03 / Khung đào tạo</div><h1>125 tín chỉ — học những gì?</h1></div><span class="tag-pill">UEF · K2026</span></div><div class="split"><article class="tile"><div class="donut-large"><div class="donut-hole"><strong>125</strong><span>Tín chỉ</span></div></div><div class="tags"><span>98 bắt buộc</span><span>27 tự chọn</span></div></article><article class="tile"><h2>5 khối kiến thức</h2><div class="legend"><div class="legend-row"><i class="dot" style="background:#3b4fe4"></i>Giáo dục đại cương<b>41 TC</b></div><div class="legend-row"><i class="dot" style="background:#7065f0"></i>Cơ sở ngành<b>18 TC</b></div><div class="legend-row"><i class="dot" style="background:#18b888"></i>Chuyên ngành<b>45 TC</b></div><div class="legend-row"><i class="dot" style="background:#f25c38"></i>Kiến thức bổ trợ<b>12 TC</b></div><div class="legend-row"><i class="dot" style="background:#df659c"></i>Thực tập thực tế<b>9 TC</b></div></div><p class="small">Ngoài ra: GDTC 3 tín chỉ và GDQP–AN 165 tiết không tích lũy.</p></article></div><div class="takeaway">18 tín chỉ tiếng Anh · 12 tín chỉ bổ trợ · 15 tín chỉ theo chuyên ngành lựa chọn.</div><div class="source">Nguồn: CTĐT CNTT, tr. 3–14.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Giải thích tín chỉ tự chọn gồm chuyên ngành, bổ trợ và hình thức tốt nghiệp.</aside></section><section aria-label="Lộ trình 4 năm" class="slide" id="slide-4"><div class="slide-head"><div><div class="eyebrow">04 / Lộ trình 4 năm</div><h1>Bốn năm, bốn bước tiến</h1></div><span class="tag-pill">UEF · K2026</span></div><div class="g4"><article class="tile year-card blue"><div class="year">01</div><span class="tag-pill">33 tín chỉ</span><h2>Xây nền tảng</h2><p>Nhập môn lập trình, kỹ thuật lập trình, giải thuật, toán và tiếng Anh.</p><div class="mini-progress"><i style="width:26.400000000000002%"></i></div><div class="small"><b>Viết chương trình nhỏ</b></div></article><article class="tile year-card violet"><div class="year">02</div><span class="tag-pill">30 tín chỉ</span><h2>Hiểu hệ thống</h2><p>Lý thuyết đồ thị, OOP, hệ điều hành, mạng, cơ sở dữ liệu.</p><div class="mini-progress"><i style="width:50.4%"></i></div><div class="small"><b>Xây nền tảng kỹ thuật</b></div></article><article class="tile year-card mint"><div class="year">03</div><span class="tag-pill">35 tín chỉ</span><h2>Phát triển ứng dụng</h2><p>AI, web, desktop, Java, di động, bảo mật, kiến tập.</p><div class="mini-progress"><i style="width:78.4%"></i></div><div class="small"><b>Tạo sản phẩm thực tế</b></div></article><article class="tile year-card orange"><div class="year">04</div><span class="tag-pill">27 tín chỉ</span><h2>Chuyên sâu &amp; tốt nghiệp</h2><p>Chọn chuyên ngành, đồ án, thực tập, chuyên đề hoặc khóa luận.</p><div class="mini-progress"><i style="width:100.0%"></i></div><div class="small"><b>Hoàn thiện hồ sơ nghề nghiệp</b></div></article></div><div class="takeaway">Học chắc nền tảng trước khi chọn hướng chuyên sâu. Đừng đợi đến năm 4 mới làm dự án.</div><div class="source">Nguồn: CTĐT CNTT, tr. 15–24; Sơ đồ KHHT khóa 2026.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Các số tín chỉ tích lũy theo năm không bao gồm GDTC. Nhấn mạnh học phần trước và kế hoạch học tập cá nhân.</aside></section><section aria-label="Bốn chuyên ngành" class="slide" id="slide-5"><div class="slide-head"><div><div class="eyebrow">05 / Bốn chuyên ngành</div><h1>Em muốn đi theo hướng nào?</h1></div><span class="tag-pill">Chọn 1 / 4</span></div><div class="g2"><article class="tile blue"><div class="glyph">▤</div><h2>Hệ thống thông tin doanh nghiệp</h2><p>CSDL nâng cao, ERP, phân tích nghiệp vụ, hệ thống thông tin quản lý.</p><div class="tags"><span>15 TC</span><span>BA</span><span>ERP</span></div></article><article class="tile violet"><div class="glyph">↔</div><h2>Mạng máy tính</h2><p>Mạng nâng cao, thiết kế mạng, quản trị và lập trình mạng.</p><div class="tags"><span>15 TC</span><span>Network</span></div></article><article class="tile orange"><div class="glyph">◇</div><h2>An toàn không gian mạng</h2><p>An toàn web, an toàn mạng, điều tra số, đánh giá bảo mật.</p><div class="tags"><span>15 TC</span><span>Cyber Security</span></div></article><article class="tile mint"><div class="glyph">✦</div><h2>Trí tuệ nhân tạo</h2><p>Máy học, phát triển ứng dụng AI, thị giác máy tính, khai thác dữ liệu.</p><div class="tags"><span>15 TC</span><span>AI</span></div></article></div><div class="takeaway">Mỗi chuyên ngành gồm 4 học phần chuyên môn + 1 đồ án chuyên ngành.</div><div class="source">Nguồn: CTĐT CNTT, tr. 6–8.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Hỏi sinh viên thích dữ liệu, hệ thống, bảo mật hay AI. Các em chưa cần quyết định ngay.</aside></section><section aria-label="Chọn chuyên ngành" class="slide" id="slide-6"><div class="slide-head"><div><div class="eyebrow">06 / Chọn chuyên ngành</div><h1>Chọn hướng đi bằng trải nghiệm</h1></div><span class="tag-pill">UEF · K2026</span></div><div class="g2"><article class="tile blue"><div class="glyph">DB</div><h2>Thích nghiệp vụ và dữ liệu?</h2><p>Thử thiết kế cơ sở dữ liệu cho cửa hàng và phân tích quy trình bán hàng.</p></article><article class="tile violet"><div class="glyph">NET</div><h2>Thích hệ thống và kết nối?</h2><p>Thử mô phỏng một mạng LAN nhỏ bằng Packet Tracer.</p></article><article class="tile orange"><div class="glyph">SEC</div><h2>Thích tìm lỗi và bảo vệ?</h2><p>Thực hành nhận diện rủi ro trên môi trường lab được phép.</p></article><article class="tile mint"><div class="glyph">AI</div><h2>Thích toán và dữ liệu?</h2><p>Thử xây dựng mô hình phân loại đơn giản và đánh giá kết quả.</p></article></div><div class="takeaway">Chọn theo sở thích, năng lực và trải nghiệm — không chỉ theo tên ngành.</div><div class="source">Gợi ý định hướng học tập – không phải quy định bắt buộc.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Cho sinh viên chọn một trong bốn bài thử và chia sẻ lý do. Các bài thử là đề xuất, không phải học phần chính thức.</aside></section><section aria-label="Chuẩn đầu ra" class="slide" id="slide-7"><div class="slide-head"><div><div class="eyebrow">07 / Chuẩn đầu ra</div><h1>Ra trường, em cần đạt gì?</h1></div><span class="tag-pill">UEF · K2026</span></div><div class="g3"><article class="tile blue"><div class="glyph">04</div><h2>Kiến thức</h2><p>Nền tảng khoa học, lập trình, giải thuật, hệ thống và kiến thức chuyên sâu.</p><div class="tags"><span>PLO 1–4</span></div></article><article class="tile violet"><div class="glyph">04</div><h2>Kỹ năng</h2><p>Tư duy phản biện, giao tiếp, làm việc nhóm, kỹ năng CNTT và ngoại ngữ.</p><div class="tags"><span>PLO 5–8</span></div></article><article class="tile mint"><div class="glyph">04</div><h2>Tự chủ &amp; trách nhiệm</h2><p>Đạo đức nghề nghiệp, tự định hướng, phối hợp và giám sát công việc.</p><div class="tags"><span>PLO 9–12</span></div></article></div><div class="metrics"><div class="metric royal"><strong>125</strong><span>TC tích lũy</span></div><div class="metric"><strong>2.00</strong><span>GPA tối thiểu</span></div><div class="metric coral"><strong>5.5</strong><span>IELTS hoặc tương đương*</span></div><div class="metric"><strong>C</strong><span>Chuyên đề / khóa luận</span></div></div><p class="small">* Hoặc VSTEP từ bậc 3 theo quy định UEF. Hoàn thành GDTC và có chứng chỉ GDQP.</p><div class="source">Nguồn: CĐR CNTT, tr. 2–3.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Nhấn mạnh ngoại ngữ là công cụ học tập và nghề nghiệp. Điều kiện chi tiết xem văn bản CĐR.</aside></section><section aria-label="Cách học hiệu quả" class="slide" id="slide-8"><div class="slide-head"><div><div class="eyebrow">08 / Cách học hiệu quả</div><h1>Học CNTT bằng cách làm thật</h1></div><span class="tag-pill">UEF · K2026</span></div><div class="g2"><article class="tile blue"><div class="glyph">01</div><h2>Học để hiểu</h2><p>Đọc trước, đặt câu hỏi, tự giải thích thuật toán bằng lời của mình.</p></article><article class="tile violet"><div class="glyph">02</div><h2>Luyện để nhớ</h2><p>Viết code thường xuyên. Tự tìm lỗi, kiểm thử và sửa lỗi.</p></article><article class="tile mint"><div class="glyph">03</div><h2>Làm để tạo sản phẩm</h2><p>Mỗi học kỳ thử hoàn thành một dự án nhỏ; lưu mã nguồn và tài liệu.</p></article><article class="tile orange"><div class="glyph">04</div><h2>Dùng AI đúng cách</h2><p>Nhờ AI gợi ý, giải thích, phản biện; tự kiểm chứng và chịu trách nhiệm.</p></article></div><div class="takeaway">Hiểu → Thực hành → Tạo sản phẩm → Nhận phản hồi → Cải tiến.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Khuyến nghị học đều mỗi ngày, không sao chép code AI mà không hiểu. Đây là phương pháp gợi ý, không phải quy định bắt buộc.</aside></section><section aria-label="Kỹ năng thiết yếu" class="slide" id="slide-9"><div class="slide-head"><div><div class="eyebrow">09 / Kỹ năng thiết yếu</div><h1>6 kỹ năng cần rèn ngay từ năm nhất</h1></div><span class="tag-pill">UEF · K2026</span></div><div class="g3"><article class="tile blue"><div class="glyph">⌘</div><h2>Lập trình</h2><p>Logic, giải thuật, đọc code và debug.</p></article><article class="tile violet"><div class="glyph">EN</div><h2>Tiếng Anh</h2><p>Đọc tài liệu kỹ thuật, giao tiếp và thuyết trình.</p></article><article class="tile mint"><div class="glyph">↔</div><h2>Làm việc nhóm</h2><p>Git, phân chia việc, phản hồi và phối hợp.</p></article><article class="tile orange"><div class="glyph">✦</div><h2>Năng lực AI</h2><p>Đặt câu hỏi, kiểm chứng, bảo vệ dữ liệu.</p></article><article class="tile rose"><div class="glyph">◎</div><h2>Giải quyết vấn đề</h2><p>Phân tích yêu cầu, thử nghiệm, đánh giá.</p></article><article class="tile blue"><div class="glyph">✓</div><h2>Tự học &amp; kỷ luật</h2><p>Quản lý thời gian, hồ sơ dự án, trách nhiệm.</p></article></div><div class="takeaway">Mục tiêu: có thể trình bày mình đã làm gì, vì sao làm và kết quả ra sao.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Gợi ý sinh viên lập GitHub, đọc tài liệu tiếng Anh và ghi nhật ký học tập.</aside></section><section aria-label="Học cùng AI" class="slide" id="slide-10"><div class="slide-head"><div><div class="eyebrow">10 / Học cùng AI</div><h1>AI là trợ lý, không phải người học thay</h1></div><span class="tag-pill">UEF · K2026</span></div><div class="g2"><article class="tile blue"><div class="glyph">01</div><h2>Tự suy nghĩ</h2><p>Đọc đề, xác định dữ liệu vào/ra và tự đề xuất cách giải.</p></article><article class="tile violet"><div class="glyph">02</div><h2>Hỏi đúng</h2><p>Yêu cầu AI giải thích, gợi ý từng bước hoặc đặt câu hỏi phản biện.</p></article><article class="tile mint"><div class="glyph">03</div><h2>Kiểm chứng</h2><p>Chạy thử, kiểm tra trường hợp biên, đối chiếu tài liệu.</p></article><article class="tile orange"><div class="glyph">04</div><h2>Tự trình bày</h2><p>Viết lại bằng hiểu biết của mình; không đưa dữ liệu riêng tư lên AI.</p></article></div><div class="takeaway">Nếu không giải thích được đoạn code, em chưa thực sự làm chủ nó.</div><div class="source">Gợi ý định hướng học tập – không phải quy định bắt buộc.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Ví dụ: thay vì yêu cầu AI làm toàn bộ bài, hãy hỏi vì sao vòng lặp bị sai và tự sửa. Tuân thủ quy định học thuật của giảng viên.</aside></section><section aria-label="Portfolio" class="slide" id="slide-11"><div class="slide-head"><div><div class="eyebrow">11 / Portfolio</div><h1>Tạo hồ sơ năng lực từ năm nhất</h1></div><span class="tag-pill">UEF · K2026</span></div><div class="g2"><article class="tile blue"><div class="glyph">01</div><h2>Năm 1 · Bài toán nhỏ</h2><p>Chương trình C quản lý điểm hoặc thống kê đơn giản.</p></article><article class="tile violet"><div class="glyph">02</div><h2>Năm 2 · Dữ liệu</h2><p>Ứng dụng nhỏ kết hợp lập trình hướng đối tượng và cơ sở dữ liệu.</p></article><article class="tile mint"><div class="glyph">03</div><h2>Năm 3 · Sản phẩm</h2><p>Website, ứng dụng desktop hoặc mobile có tài liệu và kiểm thử.</p></article><article class="tile orange"><div class="glyph">04</div><h2>Năm 4 · Chuyên sâu</h2><p>Đồ án theo hướng lựa chọn, báo cáo kết quả và demo.</p></article></div><div class="takeaway">Mỗi dự án nên có mã nguồn, README, ảnh demo và phần đóng góp cá nhân.</div><div class="source">Gợi ý định hướng học tập – không phải quy định bắt buộc.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Khuyến khích GitHub, nhưng không công khai dữ liệu nhạy cảm hoặc bài tập bị hạn chế. Đây là ví dụ dự án tự rèn luyện.</aside></section><section aria-label="Vị trí việc làm" class="slide" id="slide-12"><div class="slide-head"><div><div class="eyebrow">12 / Vị trí việc làm</div><h1>Nhiều con đường nghề nghiệp</h1></div><span class="tag-pill">UEF · K2026</span></div><div class="g3"><article class="tile blue"><div class="glyph">⌘</div><h2>Phát triển phần mềm</h2><p>Software Developer · Web/Mobile Developer</p></article><article class="tile mint"><div class="glyph">▤</div><h2>Hệ thống doanh nghiệp</h2><p>Business Analyst · ERP Consultant · Database Developer</p></article><article class="tile violet"><div class="glyph">↔</div><h2>Hạ tầng &amp; mạng</h2><p>Network Engineer · System Administrator</p></article><article class="tile orange"><div class="glyph">◇</div><h2>An toàn thông tin</h2><p>Security Analyst · SOC Analyst</p></article><article class="tile rose"><div class="glyph">✦</div><h2>Trí tuệ nhân tạo</h2><p>AI Developer · Machine Learning Engineer</p></article><article class="tile blue"><div class="glyph">→</div><h2>Dự án công nghệ</h2><p>IT Project Coordinator · định hướng quản lý dự án</p></article></div><div class="takeaway">Bắt đầu hôm nay: học chắc một nền tảng, làm một sản phẩm và tìm một hướng mình yêu thích.</div><div class="source">Nguồn: CĐR CNTT, tr. 4; chức danh tiếng Anh là minh họa.</div><aside class="notes"><b>Ghi chú diễn giả:</b> Các chức danh là ví dụ định hướng; việc làm thực tế phụ thuộc năng lực, kinh nghiệm và yêu cầu tuyển dụng. Kết thúc bằng phần hỏi đáp.</aside></section>
+<section aria-label="Sơ đồ KHHT tổng quan" class="slide" id="slide-13">
+<div class="slide-head"><div><div class="eyebrow">13 / SĐ KHHT tổng quan</div><h1>Sơ đồ kế hoạch học tập</h1></div><span class="tag-pill">UEF · K2026</span></div>
+<div class="roadmap-grid">
+<article class="tile blue roadmap-col"><div class="year-banner">Năm 1 · Làm quen &amp; nền tảng</div><h2>Xây nền học tập</h2><div class="course-stack">
+<div class="course-pill">Tin học và trí tuệ nhân tạo ứng dụng <small>ITE1292 · 3 TC</small></div>
+<div class="course-pill">Nhập môn lập trình · Kỹ thuật lập trình <small>ITE1203, ITE1205 · 6 TC</small></div>
+<div class="course-pill">Toán cao cấp · Xác suất thống kê <small>MAT1103, STA1101 · 6 TC</small></div>
+<div class="course-pill">Tiếng Anh 1–2 · Project Design 1 <small>ENG3201–3202, SKI1107</small></div>
+</div></article>
+<article class="tile violet roadmap-col"><div class="year-banner">Năm 2 · Kiến thức cơ sở ngành</div><h2>Học lõi CNTT</h2><div class="course-stack">
+<div class="course-pill">Cấu trúc dữ liệu và giải thuật <small>ITE1206 · 3 TC</small></div>
+<div class="course-pill">Lý thuyết đồ thị · Cơ sở dữ liệu <small>ITE1209, ITE1207 · 6 TC</small></div>
+<div class="course-pill">Lập trình hướng đối tượng <small>ITE1208 · 3 TC</small></div>
+<div class="course-pill">Mạng máy tính · Hệ điều hành <small>ITE1210E, ITE1115E · 6 TC</small></div>
+</div></article>
+<article class="tile mint roadmap-col"><div class="year-banner">Năm 3 · Chuyên môn ứng dụng</div><h2>Mở rộng năng lực</h2><div class="course-stack">
+<div class="course-pill">Trí tuệ nhân tạo · Phân tích thiết kế HTTT <small>ITE1218, ITE1214</small></div>
+<div class="course-pill">Công nghệ phần mềm · Bảo mật thông tin <small>ITE1186E, ITE1257E</small></div>
+<div class="course-pill">Desktop · Web · Java · Mobile <small>ITE1264E, ITE1265E, ITE1219E, ITE1221E</small></div>
+<div class="course-pill">Tiếng Anh 3–6 · Project Design 2 <small>ENG3203–3206, SKI1108</small></div>
+</div></article>
+<article class="tile orange roadmap-col"><div class="year-banner">Năm 4 · Chuyên sâu &amp; nghề nghiệp</div><h2>Hoàn thiện hồ sơ tốt nghiệp</h2><div class="course-stack">
+<div class="course-pill">Chọn 1 trong 4 chuyên ngành <small>15 TC chuyên ngành tự chọn</small></div>
+<div class="course-pill">Kiến tập nghề nghiệp CNTT <small>ITE1387 · 1 TC</small></div>
+<div class="course-pill">Môn tự chọn bổ trợ 1–2 <small>Mỗi môn 3 TC</small></div>
+<div class="course-pill">Thực tập tốt nghiệp · Chuyên đề/Khóa luận <small>ITE1360 · 3 TC; ITE1446/7 · 6 TC</small></div>
+</div></article>
+</div>
+<div class="takeaway">SĐ KHHT cho thấy một logic rất rõ: nền tảng → cơ sở ngành → phát triển ứng dụng → chuyên sâu → thực tập và tốt nghiệp.</div>
+<div class="source">Nguồn: SĐ KHHT CNTT khóa 2026. Slide này là bản vẽ lại theo sơ đồ chính thức.</div>
+<aside class="notes"><b>Ghi chú diễn giả:</b> Giải thích đây là bản vẽ lại theo tinh thần của sơ đồ gốc, giúp sinh viên dễ hình dung hành trình 4 năm hơn.</aside>
+</section>
+
+<section aria-label="Học phần 4 chuyên ngành" class="slide" id="slide-14">
+<div class="slide-head"><div><div class="eyebrow">14 / Học phần 4 chuyên ngành</div><h1>Thông tin học phần của 4 chuyên ngành CNTT</h1></div><span class="tag-pill">UEF · K2026</span></div>
+<div class="spec-grid">
+<article class="tile blue spec-card"><div class="glyph">01</div><h2>Hệ thống thông tin doanh nghiệp</h2><ul class="spec-list"><li class="spec-item"><b>ITE1129E</b> · Hệ thống thông tin quản lý</li><li class="spec-item"><b>ITE1284E</b> · Phân tích nghiệp vụ kinh doanh</li><li class="spec-item"><b>ITE1285E</b> · Hoạch định nguồn nhân lực doanh nghiệp</li><li class="spec-item"><b>ITE1224E</b> · Cơ sở dữ liệu nâng cao</li><li class="spec-item"><b>ITE1488</b> · Đồ án chuyên ngành HTTT DN</li></ul></article>
+<article class="tile mint spec-card"><div class="glyph">02</div><h2>Mạng máy tính</h2><ul class="spec-list"><li class="spec-item"><b>ITE1241E</b> · Quản trị mạng</li><li class="spec-item"><b>ITE1255E</b> · Lập trình mạng máy tính</li><li class="spec-item"><b>ITE1267E</b> · Thiết kế mạng máy tính</li><li class="spec-item"><b>ITE1235E</b> · Mạng máy tính nâng cao</li><li class="spec-item"><b>ITE1489</b> · Đồ án chuyên ngành mạng máy tính</li></ul></article>
+<article class="tile orange spec-card"><div class="glyph">03</div><h2>An toàn không gian mạng</h2><ul class="spec-list"><li class="spec-item"><b>ITE1223E</b> · An toàn hệ thống mạng máy tính</li><li class="spec-item"><b>ITE1239E</b> · Phân tích và đánh giá an toàn thông tin</li><li class="spec-item"><b>ITE1258E</b> · Điều tra số</li><li class="spec-item"><b>ITE1268E</b> · An toàn thông tin cho ứng dụng web</li><li class="spec-item"><b>ITE1490</b> · Đồ án chuyên ngành ATKGM</li></ul></article>
+<article class="tile violet spec-card"><div class="glyph">04</div><h2>Trí tuệ nhân tạo</h2><ul class="spec-list"><li class="spec-item"><b>ITE1173E</b> · Máy học</li><li class="spec-item"><b>ITE1174E</b> · Phát triển ứng dụng trí tuệ nhân tạo</li><li class="spec-item"><b>ITE1176E</b> · Khai thác dữ liệu và ứng dụng</li><li class="spec-item"><b>ITE1181E</b> · Thị giác máy tính</li><li class="spec-item"><b>ITE1491</b> · Đồ án chuyên ngành AI</li></ul></article>
+</div>
+<div class="takeaway">Mỗi chuyên ngành gồm 15 tín chỉ: 4 học phần chuyên sâu và 1 đồ án chuyên ngành. Em nên chọn theo năng lực, hứng thú và định hướng nghề nghiệp.</div>
+<div class="source">Nguồn: SĐ KHHT CNTT và CTĐT CNTT khóa 2026.</div>
+<aside class="notes"><b>Ghi chú diễn giả:</b> Có thể hỏi sinh viên: nếu được chọn ngay hôm nay, em nghiêng về hướng nào và vì sao?</aside>
+</section>
+<section aria-label="Thực tập và tốt nghiệp" class="slide" id="slide-15">
+<div class="slide-head"><div><div class="eyebrow">15 / Thực tập &amp; tốt nghiệp</div><h1>Ba cột mốc quan trọng ở giai đoạn cuối chương trình</h1></div><span class="tag-pill">UEF · K2026</span></div>
+<div class="milestone-grid">
+<div class="milestone-strip">
+<article class="milestone-card"><div class="milestone-num">1</div><div><h2>Kiến tập nghề nghiệp · 1 TC</h2><p>Làm quen môi trường nghề nghiệp, quan sát công việc thực tế và kết nối với doanh nghiệp.</p></div></article>
+<article class="milestone-card"><div class="milestone-num">2</div><div><h2>Thực tập tốt nghiệp · 3 TC</h2><p>Ứng dụng kiến thức đã học vào công việc cụ thể, rèn tác phong và kỹ năng nghề nghiệp.</p></div></article>
+<article class="milestone-card"><div class="milestone-num">3</div><div><h2>Chuyên đề / Khóa luận tốt nghiệp · 6 TC</h2><p>Hoàn thiện sản phẩm, báo cáo học thuật, trình bày kết quả và thể hiện năng lực cá nhân.</p></div></article>
+</div>
+<div class="info-board">
+<div class="info-box"><h2>2 mốc cần chuẩn bị sớm</h2><div class="bullet-list"><div class="bullet-item">Tích lũy kỹ năng dự án, làm việc nhóm và viết báo cáo.</div><div class="bullet-item">Rèn ngoại ngữ để đủ điều kiện tốt nghiệp và phỏng vấn thực tập.</div><div class="bullet-item">Xây dựng GitHub / portfolio từ năm nhất, không chờ đến năm cuối.</div></div></div>
+<div class="info-box"><h2>Điều kiện cần nhớ</h2><div class="bullet-list"><div class="bullet-item">Hoàn thành 125 tín chỉ của chương trình.</div><div class="bullet-item">Điểm trung bình tích lũy từ 2.00 trở lên.</div><div class="bullet-item">Đạt chuẩn tiếng Anh và hoàn thành GDTC, GDQP–AN.</div></div></div>
+<div class="info-box"><h2>Thông điệp dành cho sinh viên</h2><p>Chuẩn bị cho giai đoạn tốt nghiệp không bắt đầu ở năm 4; nó bắt đầu từ cách em học, làm dự án và tích lũy kinh nghiệm ngay hôm nay.</p></div>
+</div>
+</div>
+<div class="source">Nguồn: CĐR CNTT và CTĐT CNTT khóa 2026.</div>
+<aside class="notes"><b>Ghi chú diễn giả:</b> Đây là lúc nhấn mạnh “mỗi học kỳ đều là bước chuẩn bị cho thực tập và khóa luận”.</aside>
+</section>
+<section aria-label="Môi trường học tập" class="slide" id="slide-16">
+<div class="slide-head"><div><div class="eyebrow">16 / Môi trường học tập</div><h1>4 trụ cột để học tốt ngành CNTT tại UEF</h1></div><span class="tag-pill">UEF · K2026</span></div>
+<div class="g4">
+<article class="tile blue"><div class="glyph">01</div><h2>Học trên lớp</h2><p>Nắm chắc kiến thức nền, đặt câu hỏi và kết nối giữa các học phần.</p><div class="tags"><span>Kiến thức</span><span>Tư duy</span></div></article>
+<article class="tile mint"><div class="glyph">02</div><h2>Học qua dự án</h2><p>Làm bài tập lớn, demo sản phẩm, rèn kỹ năng teamwork và phản biện.</p><div class="tags"><span>Practice</span><span>Project</span></div></article>
+<article class="tile orange"><div class="glyph">03</div><h2>Học qua cộng đồng</h2><p>Tham gia CLB, cuộc thi, seminar, workshop và kết nối với anh chị khóa trên.</p><div class="tags"><span>Community</span><span>Network</span></div></article>
+<article class="tile violet"><div class="glyph">04</div><h2>Học suốt đời</h2><p>Tự học công nghệ mới, tận dụng AI đúng cách và liên tục cập nhật xu hướng nghề nghiệp.</p><div class="tags"><span>AI</span><span>Growth</span></div></article>
+</div>
+<div class="takeaway">Nếu em học đều, làm dự án thật, biết hợp tác và liên tục cập nhật công nghệ, 4 năm đại học sẽ trở thành nền tảng rất mạnh cho sự nghiệp CNTT.</div>
+<div class="source">Slide định hướng tổng hợp – nội dung khuyến nghị dành cho sinh viên ngành CNTT.</div>
+<aside class="notes"><b>Ghi chú diễn giả:</b> Kết slide này có thể chuyển sang phần hỏi đáp hoặc lời nhắn gửi cho tân sinh viên.</aside>
+</section>
+</main><footer class="foot"><button class="btn-pill" id="prev" onclick="go(index-1)">← Trước</button><span aria-live="polite" class="pill-label" id="count">01 / 16</span><div class="progress"><i id="bar"></i></div><button class="btn-pill btn-violet" id="next" onclick="go(index+1)">Tiếp theo →</button></footer></div></div><script>let index=0;const slides=[...document.querySelectorAll('.slide')],nav=[...document.querySelectorAll('.nav-item')];function go(i){index=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('active',j===index));nav.forEach((n,j)=>{n.classList.toggle('is-active',j===index);n.setAttribute('aria-current',j===index?'page':'false')});document.getElementById('count').textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');document.getElementById('bar').style.width=(index+1)/slides.length*100+'%';document.getElementById('prev').disabled=index===0;document.getElementById('next').disabled=index===slides.length-1;document.querySelector('.workspace').scrollTop=0;nav[index].scrollIntoView({block:'nearest',inline:'nearest'})}function toggleRail(){document.querySelector('.floating-rail').classList.toggle('is-collapsed')}function notes(){document.body.classList.toggle('show-notes')}async function present(){document.body.classList.toggle('present');try{if(document.body.classList.contains('present')){if(!document.fullscreenElement)await document.documentElement.requestFullscreen()}else if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}}document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('present')});document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,button')&&e.key===' ')return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(index+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(index-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);else if(e.key.toLowerCase()==='f')present();else if(e.key.toLowerCase()==='n')notes();else if(e.key.toLowerCase()==='m')toggleRail();else if(e.key==='Escape')document.body.classList.remove('present')});let sx=0,sy=0;document.querySelector('.workspace').addEventListener('touchstart',e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});document.querySelector('.workspace').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)go(index+(dx<0?1:-1))},{passive:true});go(0);</script></body></html>
